@@ -1,0 +1,15 @@
+{
+  "name": "pizza-monorepo-advanced",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:production": "pnpm --filter pizza-production dev",
+    "dev:ordering": "pnpm --filter pizza-ordering dev",
+    "test:production": "pnpm --filter pizza-production test"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "zod": "^3.22.4"
+  }
+}
