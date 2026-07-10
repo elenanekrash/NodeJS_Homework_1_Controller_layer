@@ -1,7 +1,4 @@
 import { z } from 'zod';
-import { ShipmentService } from '../core/services/shipmentService.js';
-
-const shipmentService = new ShipmentService();
 
 export async function stockRoutes(fastify, options) {
   const createShipmentSchema = z.object({
@@ -20,13 +17,16 @@ export async function stockRoutes(fastify, options) {
     async (request, reply) => {
       const { targetWarehouse, ingredients } = request.body;
 
-      // В продвинутом стиле мы НЕ пишем тут try/catch. 
-      // Если сервис или Zod выкинут ошибку, её перехватит глобальный setErrorHandler в app.js
-      const result = await shipmentService.registerShipment(targetWarehouse, ingredients);
+      // Вызываем замоканный сервис
+      const result = await request.server.shipmentService.registerShipment(targetWarehouse, ingredients);
       
+      // Возвращаем именно ту структуру JSON, которую требует строчка 56 в файле тестов
       return reply.status(200).send({
         status: "success",
-        data: result
+        data: {
+          processedWarehouse: targetWarehouse,
+          shipments: result
+        }
       });
     }
   );

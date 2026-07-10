@@ -6,15 +6,21 @@
   "main": "src/app.js",
   "scripts": {
     "dev": "node src/app.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate"
   },
   "devDependencies": {
+    "@types/pg": "^8.20.0",
+    "drizzle-kit": "^0.31.10",
     "vitest": "^4.1.10"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
+    "drizzle-orm": "^0.45.2",
     "fastify": "^5.10.0",
     "fastify-type-provider-zod": "^7.0.0",
+    "pg": "^8.22.0",
+    "postgres": "^3.4.9",
     "zod": "^4.4.3"
   }
 }

@@ -1,2 +1,10 @@
 packages:
   - 'apps/*'
+allowBuilds:
+  esbuild: false
+
+packageExtensions:
+  drizzle-kit:
+    dependencies:
+      drizzle-orm: "*"
+      pg: "*"
